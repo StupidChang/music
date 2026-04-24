@@ -1,0 +1,553 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+  /* Mmatching 配色系統 - 低飽和度專業調性 */
+  --color-almond: #f5f0ec;      /* 淺杏仁色 - 主背景 */
+  --color-gold: #cbbbae;        /* 暖金色 - 裝飾 */
+  --color-leather: #5e3f2d;     /* 皮革棕 - 主文字 */
+  --color-charcoal: #3a332d;    /* 深炭色 - 強調 */
+
+  /* Mmatching 品牌色 */
+  --color-brand: #3d5a6e;       /* 低飽和度深藍灰 - 品牌色 */
+  --color-brand-light: #5b7a8e; /* 淡版品牌色 */
+  --color-brand-dark: #2a3d4d;  /* 深版品牌色 */
+  --color-mist: #eef2f5;        /* 冷色調淺藍灰 - 輔助背景 */
+  --color-sage: #7a9e8e;        /* 低飽和度鼠尾草綠 - 成功/在線狀態 */
+
+  /* 透明度變化 */
+  --color-leather-10: rgba(94, 63, 45, 0.1);
+  --color-leather-20: rgba(94, 63, 45, 0.2);
+  --color-leather-30: rgba(94, 63, 45, 0.3);
+  --color-leather-50: rgba(94, 63, 45, 0.5);
+  --color-leather-60: rgba(94, 63, 45, 0.6);
+  --color-leather-80: rgba(94, 63, 45, 0.8);
+
+  --color-charcoal-10: rgba(58, 51, 45, 0.1);
+  --color-charcoal-20: rgba(58, 51, 45, 0.2);
+  --color-charcoal-30: rgba(58, 51, 45, 0.3);
+
+  --color-almond-60: rgba(245, 240, 236, 0.6);
+  --color-almond-70: rgba(245, 240, 236, 0.7);
+  --color-almond-80: rgba(245, 240, 236, 0.8);
+  --color-almond-90: rgba(245, 240, 236, 0.9);
+
+  --color-gold-10: rgba(203, 187, 174, 0.1);
+  --color-gold-20: rgba(203, 187, 174, 0.2);
+  --color-gold-50: rgba(203, 187, 174, 0.5);
+
+  --color-brand-10: rgba(61, 90, 110, 0.1);
+  --color-brand-20: rgba(61, 90, 110, 0.2);
+}
+
+/* 全局樣式 */
+body {
+  background-color: var(--color-almond);
+  color: var(--color-leather);
+  font-family: 'Noto Sans TC', 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+/* 自定義滾動條 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-almond);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-leather);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-charcoal);
+}
+
+/* 字體系統 */
+.font-sans {
+  font-family: 'Noto Sans TC', 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', 'Times New Roman', Times, serif;
+}
+
+/* 背景顏色 */
+.bg-almond { background-color: var(--color-almond); }
+.bg-gold { background-color: var(--color-gold); }
+.bg-leather { background-color: var(--color-leather); }
+.bg-charcoal { background-color: var(--color-charcoal); }
+.bg-dark { background-color: var(--color-charcoal); }
+.bg-brand { background-color: var(--color-brand); }
+.bg-mist { background-color: var(--color-mist); }
+
+.bg-darker {
+  background: linear-gradient(135deg, rgba(58, 51, 45, 0.95) 0%, rgba(42, 36, 31, 1) 100%);
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, var(--color-brand-dark) 0%, var(--color-brand) 100%);
+}
+
+/* 文字顏色 */
+.text-white  { color: white; }
+.text-white\/10 { color: rgba(255,255,255,0.10); }
+.text-white\/20 { color: rgba(255,255,255,0.20); }
+.text-white\/30 { color: rgba(255,255,255,0.30); }
+.text-white\/40 { color: rgba(255,255,255,0.40); }
+.text-white\/45 { color: rgba(255,255,255,0.45); }
+.text-white\/50 { color: rgba(255,255,255,0.50); }
+.text-white\/55 { color: rgba(255,255,255,0.55); }
+.text-white\/60 { color: rgba(255,255,255,0.60); }
+.text-white\/70 { color: rgba(255,255,255,0.70); }
+.text-white\/75 { color: rgba(255,255,255,0.75); }
+.text-white\/80 { color: rgba(255,255,255,0.80); }
+.text-white\/85 { color: rgba(255,255,255,0.85); }
+.text-white\/90 { color: rgba(255,255,255,0.90); }
+.text-white\/95 { color: rgba(255,255,255,0.95); }
+.text-almond { color: var(--color-almond); }
+.text-gold { color: var(--color-gold); }
+.text-leather { color: var(--color-leather); }
+.text-charcoal { color: var(--color-charcoal); }
+.text-brand { color: var(--color-brand); }
+.text-sage { color: var(--color-sage); }
+.text-primary { color: var(--color-leather); }
+.text-secondary { color: var(--color-leather-60); }
+
+/* 邊框顏色 */
+.border-white\/10 { border-color: rgba(255,255,255,0.10); }
+.border-white\/20 { border-color: rgba(255,255,255,0.20); }
+.border-white\/30 { border-color: rgba(255,255,255,0.30); }
+.border-almond { border-color: var(--color-almond); }
+.border-gold { border-color: var(--color-gold); }
+.border-leather { border-color: var(--color-leather); }
+.border-charcoal { border-color: var(--color-charcoal); }
+.border-brand { border-color: var(--color-brand); }
+
+/* 下拉選單過渡效果 */
+.dropdown-content {
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.95);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.group:hover .dropdown-content,
+.group:focus-within .dropdown-content {
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* 圖片灰階過渡效果 */
+.grayscale-hover {
+  filter: grayscale(100%);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.group:hover .grayscale-hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* 卡片圖片容器 */
+.card-image {
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 懸停縮放效果 */
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* 懸停提升效果 */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(94, 63, 45, 0.15);
+}
+
+/* 動畫 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* 卡片樣式 */
+.card {
+  background: white;
+  border: 1px solid var(--color-gold-20);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 16px rgba(94, 63, 45, 0.1);
+}
+
+.card-almond {
+  background: white;
+  border: 1px solid var(--color-gold-20);
+}
+
+.card-almond:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 16px rgba(94, 63, 45, 0.1);
+}
+
+/* 按鈕樣式 */
+.btn-primary {
+  background-color: var(--color-brand);
+  color: white;
+  border: 1px solid var(--color-brand);
+  padding: 0.75rem 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-dark);
+  border-color: var(--color-brand-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(61, 90, 110, 0.3);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-brand);
+  border: 1px solid var(--color-brand);
+  padding: 0.75rem 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-brand);
+  color: white;
+}
+
+.btn-charcoal {
+  background-color: var(--color-charcoal);
+  color: var(--color-almond);
+  border: 1px solid var(--color-charcoal);
+  padding: 0.75rem 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.btn-charcoal:hover {
+  background-color: var(--color-leather);
+  border-color: var(--color-leather);
+  transform: translateY(-2px);
+}
+
+/* 表格樣式 */
+.table-header {
+  background-color: var(--color-charcoal);
+  color: var(--color-almond);
+}
+
+.table-row {
+  border-bottom: 1px solid var(--color-gold-20);
+  transition: background-color 0.2s ease;
+}
+
+.table-row:hover {
+  background-color: var(--color-almond-90);
+}
+
+/* 輸入框樣式 */
+input,
+textarea,
+select {
+  background-color: white !important;
+  border-color: var(--color-leather-50) !important;
+  color: var(--color-leather) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-brand) !important;
+  box-shadow: 0 0 0 3px var(--color-brand-10) !important;
+}
+
+/* Hero Section */
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(58, 51, 45, 0.7) 0%, rgba(94, 63, 45, 0.5) 100%);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--color-almond);
+}
+
+/* 標籤 */
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.125rem;
+}
+
+.tag-gold {
+  background-color: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+.tag-leather {
+  background-color: var(--color-leather);
+  color: var(--color-almond);
+}
+
+.tag-brand {
+  background-color: var(--color-brand);
+  color: white;
+}
+
+.tag-outline {
+  background-color: transparent;
+  border: 1px solid var(--color-leather-30);
+  color: var(--color-leather);
+}
+
+/* 標題裝飾線 */
+.title-border {
+  border-bottom: 1px solid #d1d5db;
+}
+
+.section-heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  position: relative;
+  padding-bottom: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+  background-color: var(--color-brand);
+}
+
+/* 圖片容器 */
+.image-container {
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+}
+
+.image-container img {
+  transition: all 0.5s ease;
+}
+
+.image-container:hover img {
+  transform: scale(1.05);
+}
+
+/* 分隔線 */
+.divider {
+  border-top: 1px solid #d1d5db;
+}
+
+/* 陰影 */
+.shadow-custom {
+  box-shadow: 0 4px 16px rgba(94, 63, 45, 0.1);
+}
+
+.shadow-custom-lg {
+  box-shadow: 0 8px 32px rgba(94, 63, 45, 0.15);
+}
+
+/* Musician Card */
+.musician-card {
+  background: white;
+  border: 1px solid rgba(203, 187, 174, 0.3);
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.musician-card:hover {
+  border-color: var(--color-brand);
+  box-shadow: 0 8px 24px rgba(61, 90, 110, 0.12);
+  transform: translateY(-2px);
+}
+
+/* 在線狀態 */
+.status-available {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-sage);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-available::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-sage);
+}
+
+.status-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-busy::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+/* Popover 樣式 */
+.popover {
+  background-color: var(--color-charcoal);
+  color: var(--color-almond);
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* 響應式字體大小 */
+@media (max-width: 640px) {
+  .hero-title { font-size: 2.5rem; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero-title { font-size: 4rem; }
+}
+
+@media (min-width: 1025px) {
+  .hero-title { font-size: 5.5rem; }
+}
+
+/* Badge utilities - WCAG AA compliant */
+.badge-brand {
+  background-color: var(--color-brand);
+  color: white;
+}
+.badge-sage {
+  background-color: var(--color-sage);
+  color: white;
+}
+.badge-stone {
+  background-color: #e7e5e4; /* stone-200 */
+  color: #57534e; /* stone-600 */
+}
+.badge-brand-soft {
+  background-color: var(--color-brand-20);
+  color: var(--color-brand-dark);
+}
+.badge-leather-soft {
+  background-color: rgba(94, 63, 45, 0.2);
+  color: var(--color-leather);
+}
+
+/* Utilities */
+.uppercase-wide { text-transform: uppercase; letter-spacing: 0.15em; }
+.uppercase-wider { text-transform: uppercase; letter-spacing: 0.2em; }
+.uppercase-widest { text-transform: uppercase; letter-spacing: 0.4em; }
+
+/* 漸層文字 */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Fade transition */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ── @nuxt/ui 元件顏色覆蓋 ─────────────────────────────────────────── */
+/* 確保下拉選單（USelectMenu、USelect）在 almond 背景下文字清晰 */
+[role="listbox"] {
+  background-color: white !important;
+  border: 1px solid #c4b0a0 !important;
+  box-shadow: 0 4px 16px rgba(94, 63, 45, 0.12) !important;
+  color: var(--color-charcoal) !important;
+}
+
+[role="option"] {
+  color: var(--color-charcoal) !important;
+}
+
+[role="option"]:hover,
+[role="option"][data-highlighted],
+[role="option"][aria-selected="true"] {
+  background-color: var(--color-almond) !important;
+  color: var(--color-charcoal) !important;
+}
+
+/* UInput / USelectMenu trigger border 顏色增強 */
+[data-part="input"],
+.ui-input input {
+  border-color: #c4b0a0 !important;
+}

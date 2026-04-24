@@ -1,0 +1,10 @@
+# 給 workerman build context 用：避免把整個 backend/frontend/vendor 拷進 image
+backend/
+frontend/
+vendor/
+node_modules/
+.git/
+*.log
+nginx/
+postgres/init/
+README.md

@@ -1,0 +1,40 @@
+name: Deploy Mmatching Backend
+
+on:
+  push:
+    branches:
+      - master
+      - main
+
+jobs:
+  deploy:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH into server and deploy
+        uses: appleboy/ssh-action@v1
+        with:
+          host:     ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key:      ${{ secrets.DEPLOY_SSH_KEY }}
+          port: 22
+          script: |
+            set -e
+            cd /home/ec2-user/music-laravel
+
+            # 1. 拉取最新程式碼
+            git pull origin $(git rev-parse --abbrev-ref HEAD)
+
+            # 2. 安裝/更新 PHP 套件
+            docker exec php-fpm composer install --no-dev --optimize-autoloader
+
+            # 3. 清除並重新生成快取
+            docker exec php-fpm php artisan config:cache
+            docker exec php-fpm php artisan route:cache
+            docker exec php-fpm php artisan view:cache
+
+            # 4. 執行新的 migration
+            docker exec php-fpm php artisan migrate --force
+
+            echo "Deploy complete: $(date)"
