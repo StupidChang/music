@@ -434,7 +434,7 @@ function qLabel(q: Quality) {
   </div>
 </template>
 
-<script>
+<script lang="ts">
 // Inline child component for the SVG chord diagram
 const VoicingCard = defineComponent({
   props: {

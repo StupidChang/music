@@ -37,7 +37,8 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
-      - NUXT_API_BASE_URL=http://php-fpm:9000
+      - NUXT_PUBLIC_API_BASE=http://43.213.238.148/api
+      - NUXT_PUBLIC_WS_URL=ws://43.213.238.148/ws
     depends_on:
       - php-fpm
     restart: unless-stopped
