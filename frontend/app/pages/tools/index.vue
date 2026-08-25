@@ -131,7 +131,7 @@ const allTools = [
   },
   {
     id: 'guitar-voicing', title: '吉他和弦配置', path: '/tools/guitar-voicing',
-    desc: '輸入和弦進行，依主吉他（1-4弦）或副吉他（5-6弦低音）角色，自動推算多組指法與 SVG 指法圖',
+    desc: '輸入和弦進行，產生開放／封閉／三和弦／日搖主吉他等多種彈法，並自動最佳化整段的把位移動路徑',
     icon: 'i-lucide-music-2', hex: '#7a6652',
     tags: ['編曲', '工具'],
   },
